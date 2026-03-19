@@ -1,0 +1,19 @@
+============================================================
+  CONSOLIDATED INDICATORS OF COMPROMISE
+  Generated: 2026-03-19T23:34:16.370259
+  Emails Analyzed: 1
+============================================================
+
+
+  --- EMAIL ADDRESSES ---
+    ceo.johnson@techcorp-exec.com  (from: phishing_sample_3_bec.eml)
+    david.johnson.ceo@gmail.com  (from: phishing_sample_3_bec.eml)
+
+  --- DOMAINS ---
+    techcorp-exec.com  (from: phishing_sample_3_bec.eml)
+
+  --- IP ADDRESSES ---
+    45.33.32.156  (from: phishing_sample_3_bec.eml)
+    185.220.101.34  (from: phishing_sample_3_bec.eml)
+
+============================================================

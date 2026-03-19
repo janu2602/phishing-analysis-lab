@@ -1,0 +1,139 @@
+{
+  "file": "/home/vboxuser/phishing-analysis-lab/sample_emails/email3.eml",
+  "analyzed_at": "2026-03-19T23:31:23.699667",
+  "headers": {
+    "from": "David Johnson - CEO <ceo.johnson@techcorp-exec.com>",
+    "to": "hr.director@techcorp.com",
+    "subject": "Confidential - Urgent Wire Transfer Required",
+    "date": "Fri, 13 Feb 2026 17:15:31 +0000",
+    "message_id": "<20260213171531.7GK3N8@techcorp-exec.com>",
+    "reply_to": "david.johnson.ceo@gmail.com",
+    "x_mailer": "Apple Mail"
+  },
+  "sender_info": {
+    "from_email": "ceo.johnson@techcorp-exec.com",
+    "from_name": "David Johnson - CEO",
+    "from_domain": "techcorp-exec.com",
+    "reply_to": "david.johnson.ceo@gmail.com"
+  },
+  "classification": {
+    "type": "Business Email Compromise (BEC)",
+    "confidence": "HIGH",
+    "description": "This appears to be a BEC attack where the attacker impersonates an executive or authority figure to trick employees into making financial transfers or sharing sensitive data. BEC attacks caused over $2.7 billion in losses in 2022 (FBI IC3).",
+    "mitre_attack": "T1534 (Internal Spearphishing)"
+  },
+  "risk_score": 82,
+  "verdict": "MALICIOUS",
+  "findings": [
+    {
+      "check": "SPF Authentication",
+      "result": "NONE",
+      "severity": "MEDIUM",
+      "detail": "No SPF record found for the sending domain. Legitimate organizations typically have SPF configured."
+    },
+    {
+      "check": "DKIM Authentication",
+      "result": "NONE",
+      "severity": "LOW",
+      "detail": "No DKIM signature present. Many legitimate senders use DKIM, but not all."
+    },
+    {
+      "check": "DMARC Authentication",
+      "result": "FAIL",
+      "severity": "HIGH",
+      "detail": "DMARC check failed \u2014 the email does not pass the domain's authentication policy. Strong phishing indicator."
+    },
+    {
+      "check": "Reply-To Mismatch",
+      "result": "SUSPICIOUS",
+      "severity": "HIGH",
+      "detail": "Reply-To domain (gmail.com) differs from From domain (techcorp-exec.com). Replies will go to david.johnson.ceo@gmail.com instead of the apparent sender. This is a common phishing tactic to collect responses."
+    },
+    {
+      "check": "Reply-To Free Email Provider",
+      "result": "SUSPICIOUS",
+      "severity": "MEDIUM",
+      "detail": "Reply-To uses a free email provider (gmail.com). Legitimate organizations typically use corporate email addresses."
+    },
+    {
+      "check": "Urgency/Pressure Language",
+      "result": "SUSPICIOUS",
+      "severity": "HIGH",
+      "detail": "Subject contains urgency keywords: urgent, wire transfer, confidential. Phishing emails commonly use urgency and fear to pressure victims into acting without thinking."
+    },
+    {
+      "check": "High Priority Flag",
+      "result": "NOTED",
+      "severity": "LOW",
+      "detail": "Email marked as high priority (X-Priority: 2). Phishing emails often set high priority to create urgency."
+    },
+    {
+      "check": "Social Engineering Tactics",
+      "result": "DETECTED",
+      "severity": "HIGH",
+      "detail": "Detected 4 social engineering tactic(s): Urgency (Creates time pressure to prevent critical thinking), Authority (Impersonates authority figures or trusted organizations), Secrecy (Requests secrecy to prevent verification with others), Financial Pressure (Involves financial transactions or payment requests)"
+    }
+  ],
+  "social_engineering_tactics": {
+    "urgency": {
+      "found_patterns": [
+        "before end of business"
+      ],
+      "description": "Creates time pressure to prevent critical thinking"
+    },
+    "authority": {
+      "found_patterns": [
+        "chief executive"
+      ],
+      "description": "Impersonates authority figures or trusted organizations"
+    },
+    "secrecy": {
+      "found_patterns": [
+        "confidential",
+        "do not discuss"
+      ],
+      "description": "Requests secrecy to prevent verification with others"
+    },
+    "financial_pressure": {
+      "found_patterns": [
+        "wire transfer"
+      ],
+      "description": "Involves financial transactions or payment requests"
+    }
+  },
+  "urls_found": [],
+  "url_analysis": [],
+  "domains_found": [],
+  "attachments": [],
+  "iocs": {
+    "email_addresses": [
+      {
+        "value": "ceo.johnson@techcorp-exec.com",
+        "type": "sender"
+      },
+      {
+        "value": "david.johnson.ceo@gmail.com",
+        "type": "reply-to"
+      }
+    ],
+    "domains": [
+      {
+        "value": "techcorp-exec.com",
+        "source": "sender"
+      }
+    ],
+    "urls": [],
+    "ip_addresses": [
+      {
+        "value": "45.33.32.156",
+        "source": "received_header_hop_2"
+      },
+      {
+        "value": "185.220.101.34",
+        "source": "received_header_hop_1"
+      }
+    ],
+    "file_hashes": []
+  },
+  "routing_hops": 3
+}

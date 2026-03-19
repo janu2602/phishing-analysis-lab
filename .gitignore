@@ -1,0 +1,5 @@
+# OS files
+.DS Store
+*.swp
+_pycache_/
+*.pyc

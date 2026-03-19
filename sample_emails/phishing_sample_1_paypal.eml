@@ -1,0 +1,88 @@
+Delivered-To: victim.user@gmail.com
+Received: by 2002:a17:90a:fbc1:0:0:0:0 with SMTP id cb1csp3847295pjb;
+        Mon, 10 Feb 2026 08:23:45 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20210112;
+        h=x-gm-message-state:from:to:subject:date:message-id;
+        bh=abc123def456=;
+        b=FAKESIGNATURE123==
+Received: from mail-wm1-f54.suspicious-relay.net (mail-wm1-f54.suspicious-relay.net. [203.0.113.42])
+        by mx.google.com with ESMTPS id abc123.456.2026.02.10.08.23.44
+        for <victim.user@gmail.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256);
+        Mon, 10 Feb 2026 08:23:44 -0800 (PST)
+Received-SPF: fail (google.com: domain of security-alerts@paypa1-support.com does not designate 203.0.113.42 as permitted sender) client-ip=203.0.113.42;
+Authentication-Results: mx.google.com;
+       dkim=fail header.i=@paypa1-support.com header.s=default header.b=INVALID;
+       spf=fail (google.com: domain of security-alerts@paypa1-support.com does not designate 203.0.113.42 as permitted sender) smtp.mailfrom=security-alerts@paypa1-support.com;
+       dmarc=fail (p=NONE sp=NONE dis=NONE) header.from=paypa1-support.com
+Received: from localhost (unknown [10.0.0.55])
+        by mail-wm1-f54.suspicious-relay.net (Postfix) with ESMTP id 4F3K2B6gYTz
+        for <victim.user@gmail.com>;
+        Mon, 10 Feb 2026 16:23:43 +0000 (UTC)
+From: "PayPal Security Team" <security-alerts@paypa1-support.com>
+To: victim.user@gmail.com
+Subject: [URGENT] Your PayPal Account Has Been Limited - Action Required
+Date: Mon, 10 Feb 2026 16:23:43 +0000
+Message-ID: <20260210162343.4F3K2B@paypa1-support.com>
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="----=_Part_123456_7890.1234567890"
+X-Mailer: Microsoft Outlook 16.0
+X-Priority: 1
+Reply-To: paypal-verify-account@protonmail.com
+
+------=_Part_123456_7890.1234567890
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+
+Dear Valued Customer,
+
+We have detected unusual activity on your PayPal account. Your account has been temporarily limited until you verify your identity.
+
+Please click the link below to verify your account within 24 hours or your account will be permanently suspended:
+
+https://paypa1-secure-verify.com/login/verify?id=8a7f6e5d&token=abc123def456&redirect=account-restore
+
+If you do not verify your account, you will lose access to:
+- Sending and receiving payments
+- Withdrawing funds
+- All linked bank accounts
+
+Verify Now: https://paypa1-secure-verify.com/login/verify?id=8a7f6e5d
+
+Thank you for your cooperation.
+
+PayPal Security Team
+Copyright 2026 PayPal, Inc. All rights reserved.
+
+This is an automated message from PayPal. Please do not reply directly to this email.
+For assistance, contact us at paypal-verify-account@protonmail.com
+
+------=_Part_123456_7890.1234567890
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+
+<html>
+<head><title>PayPal Security Alert</title></head>
+<body style="font-family: Arial, sans-serif; background-color: #f5f5f5; padding: 20px;">
+<div style="max-width: 600px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px;">
+<img src="https://paypa1-secure-verify.com/images/pp-logo.png" alt="PayPal" width="180">
+<hr style="border: 1px solid #0070ba;">
+<h2 style="color: #0070ba;">Your Account Has Been Limited</h2>
+<p>Dear Valued Customer,</p>
+<p>We have detected <strong>unusual activity</strong> on your PayPal account. Your account has been <span style="color: red;">temporarily limited</span> until you verify your identity.</p>
+<p>Please click the button below to verify your account within <strong>24 hours</strong> or your account will be <strong>permanently suspended</strong>:</p>
+<div style="text-align: center; margin: 30px 0;">
+<a href="https://paypa1-secure-verify.com/login/verify?id=8a7f6e5d&token=abc123def456&redirect=account-restore" style="background-color: #0070ba; color: white; padding: 15px 40px; text-decoration: none; border-radius: 5px; font-size: 18px;">Verify My Account</a>
+</div>
+<p style="color: #666; font-size: 12px;">If the button doesn't work, copy and paste this link into your browser:<br>
+<a href="https://paypa1-secure-verify.com/login/verify?id=8a7f6e5d">https://paypa1-secure-verify.com/login/verify?id=8a7f6e5d</a></p>
+<hr style="border: 1px solid #eee;">
+<p style="color: #999; font-size: 11px;">Copyright &copy; 2026 PayPal, Inc. All rights reserved.<br>
+PayPal is located at 2211 North First Street, San Jose, CA 95131.</p>
+</div>
+</body>
+</html>
+
+------=_Part_123456_7890.1234567890--

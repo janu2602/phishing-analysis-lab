@@ -1,0 +1,35 @@
+{
+  "email_addresses": [
+    {
+      "value": "ceo.johnson@techcorp-exec.com",
+      "type": "sender",
+      "source_email": "phishing_sample_3_bec.eml"
+    },
+    {
+      "value": "david.johnson.ceo@gmail.com",
+      "type": "reply-to",
+      "source_email": "phishing_sample_3_bec.eml"
+    }
+  ],
+  "domains": [
+    {
+      "value": "techcorp-exec.com",
+      "source": "sender",
+      "source_email": "phishing_sample_3_bec.eml"
+    }
+  ],
+  "urls": [],
+  "ip_addresses": [
+    {
+      "value": "45.33.32.156",
+      "source": "received_header_hop_2",
+      "source_email": "phishing_sample_3_bec.eml"
+    },
+    {
+      "value": "185.220.101.34",
+      "source": "received_header_hop_1",
+      "source_email": "phishing_sample_3_bec.eml"
+    }
+  ],
+  "file_hashes": []
+}

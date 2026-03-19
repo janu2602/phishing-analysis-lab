@@ -1,0 +1,75 @@
+Delivered-To: employee@company.com
+Received: by 2002:a05:6512:118c:0:0:0:0 with SMTP id m12csp2947381lfg;
+        Wed, 12 Feb 2026 14:05:22 -0800 (PST)
+Received: from outbound-smtp.securemail247.net (outbound-smtp.securemail247.net [198.51.100.77])
+        by mx.company.com with ESMTPS id xyz789.321.2026.02.12.14.05.21
+        for <employee@company.com>
+        (version=TLS1_2 cipher=ECDHE-RSA-AES256-GCM-SHA384);
+        Wed, 12 Feb 2026 14:05:21 -0800 (PST)
+Received-SPF: softfail (company.com: domain of accounting@globaltrade-invoices.tk transitioning does not yet designate 198.51.100.77 as permitted sender) client-ip=198.51.100.77;
+Authentication-Results: mx.company.com;
+       dkim=none;
+       spf=softfail (company.com: domain of accounting@globaltrade-invoices.tk transitioning does not yet designate 198.51.100.77 as permitted sender) smtp.mailfrom=accounting@globaltrade-invoices.tk;
+       dmarc=fail (p=NONE sp=NONE dis=NONE) header.from=globaltrade-invoices.tk
+Received: from WIN-PC2845 (unknown [10.10.10.33])
+        by outbound-smtp.securemail247.net (Postfix) with ESMTP id 8HJ2M4N7pRw
+        for <employee@company.com>;
+        Wed, 12 Feb 2026 22:05:20 +0000 (UTC)
+From: "Global Trade Partners - Accounting" <accounting@globaltrade-invoices.tk>
+To: employee@company.com
+Subject: RE: Invoice #INV-2026-4847 - Payment Overdue - FINAL NOTICE
+Date: Wed, 12 Feb 2026 22:05:20 +0000
+Message-ID: <20260212220520.8HJ2M4@globaltrade-invoices.tk>
+MIME-Version: 1.0
+Content-Type: multipart/mixed;
+	boundary="----=_NextPart_001_0078_01D6F8A0.3C4E5F60"
+X-Mailer: Microsoft Outlook 14.0
+X-Priority: 1
+X-MS-Has-Attach: yes
+Thread-Topic: Invoice #INV-2026-4847 - Payment Overdue
+Thread-Index: AQHWzB1234567890abcdef==
+
+------=_NextPart_001_0078_01D6F8A0.3C4E5F60
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+
+Dear Accounts Payable,
+
+FINAL NOTICE: Invoice #INV-2026-4847 is now 45 days past due.
+
+Total Amount Due: $12,847.50
+Original Due Date: December 28, 2025
+Days Overdue: 45
+
+Please review the attached invoice and remit payment immediately to avoid service disruption and late fees.
+
+Payment can be made via:
+1. Wire transfer - Details in attached invoice
+2. Online payment portal: https://globaltrade-invoices.tk/pay/INV-2026-4847?auth=8f7a6e5d4c3b
+
+If you have already submitted payment, please disregard this notice and forward your payment confirmation to accounting@globaltrade-invoices.tk
+
+For questions about this invoice, contact our billing department:
+Phone: +1 (555) 0147
+Email: billing@globaltrade-invoices.tk
+
+IMPORTANT: Please enable macros when opening the attached document to view the full invoice details.
+
+Best regards,
+Sarah Mitchell
+Senior Accounts Manager
+Global Trade Partners LLC
+
+------=_NextPart_001_0078_01D6F8A0.3C4E5F60
+Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;
+	name="Invoice_INV-2026-4847_FINAL.xlsm"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+	filename="Invoice_INV-2026-4847_FINAL.xlsm"
+
+UEsDBBQAAAAIAFAKEBASE64CONTENTHERE0000000000000000000000000000000000
+FakeBase64EncodedContentForDemonstrationPurposesOnly000000000000000000
+ThisIsNotARealFileItIsJustPlaceholderContentForThePhishingAnalysisLab00
+000000000000000000000000000000000000000000000000000000000000000000000=
+
+------=_NextPart_001_0078_01D6F8A0.3C4E5F60--

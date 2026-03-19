@@ -1,0 +1,206 @@
+{
+  "file": "sample_emails/phishing_sample_1_paypal.eml",
+  "analyzed_at": "2026-03-19T23:33:45.384217",
+  "headers": {
+    "from": "PayPal Security Team <security-alerts@paypa1-support.com>",
+    "to": "victim.user@gmail.com",
+    "subject": "[URGENT] Your PayPal Account Has Been Limited - Action Required",
+    "date": "Tue, 10 Feb 2026 16:23:43 +0000",
+    "message_id": "<20260210162343.4F3K2B@paypa1-support.com>",
+    "reply_to": "paypal-verify-account@protonmail.com",
+    "x_mailer": "Microsoft Outlook 16.0"
+  },
+  "sender_info": {
+    "from_email": "security-alerts@paypa1-support.com",
+    "from_name": "PayPal Security Team",
+    "from_domain": "paypa1-support.com",
+    "reply_to": "paypal-verify-account@protonmail.com"
+  },
+  "classification": {
+    "type": "Credential Harvesting",
+    "confidence": "HIGH",
+    "description": "This is a credential harvesting phishing email designed to steal login credentials by directing the victim to a fake login page that impersonates a legitimate service.",
+    "mitre_attack": "T1566.002 (Spearphishing Link)"
+  },
+  "risk_score": 100,
+  "verdict": "MALICIOUS",
+  "findings": [
+    {
+      "check": "SPF Authentication",
+      "result": "FAIL",
+      "severity": "HIGH",
+      "detail": "SPF check failed \u2014 the sending server is NOT authorized to send email for this domain. This is a strong phishing indicator."
+    },
+    {
+      "check": "DKIM Authentication",
+      "result": "FAIL",
+      "severity": "HIGH",
+      "detail": "DKIM signature verification failed \u2014 the email may have been modified in transit or forged."
+    },
+    {
+      "check": "DMARC Authentication",
+      "result": "FAIL",
+      "severity": "HIGH",
+      "detail": "DMARC check failed \u2014 the email does not pass the domain's authentication policy. Strong phishing indicator."
+    },
+    {
+      "check": "Reply-To Mismatch",
+      "result": "SUSPICIOUS",
+      "severity": "HIGH",
+      "detail": "Reply-To domain (protonmail.com) differs from From domain (paypa1-support.com). Replies will go to paypal-verify-account@protonmail.com instead of the apparent sender. This is a common phishing tactic to collect responses."
+    },
+    {
+      "check": "Reply-To Free Email Provider",
+      "result": "SUSPICIOUS",
+      "severity": "MEDIUM",
+      "detail": "Reply-To uses a free email provider (protonmail.com). Legitimate organizations typically use corporate email addresses."
+    },
+    {
+      "check": "Brand Impersonation",
+      "result": "SUSPICIOUS",
+      "severity": "CRITICAL",
+      "detail": "Display name mentions 'paypal' but email comes from 'paypa1-support.com' which is NOT a legitimate paypal domain. Legitimate domains: paypal.com, paypal.co.uk, paypal.me."
+    },
+    {
+      "check": "Typosquatting Detection",
+      "result": "SUSPICIOUS",
+      "severity": "CRITICAL",
+      "detail": "Sender domain appears to be a typosquatting attempt impersonating paypal. The domain 'paypa1-support.com' uses character substitution to mimic the legitimate brand."
+    },
+    {
+      "check": "Urgency/Pressure Language",
+      "result": "SUSPICIOUS",
+      "severity": "HIGH",
+      "detail": "Subject contains urgency keywords: urgent, action required, limited. Phishing emails commonly use urgency and fear to pressure victims into acting without thinking."
+    },
+    {
+      "check": "High Priority Flag",
+      "result": "NOTED",
+      "severity": "LOW",
+      "detail": "Email marked as high priority (X-Priority: 1). Phishing emails often set high priority to create urgency."
+    },
+    {
+      "check": "Malicious URL Detection",
+      "result": "SUSPICIOUS",
+      "severity": "CRITICAL",
+      "detail": "Found 3 suspicious URL(s). URL: https://paypa1-secure-verify.com/login/verify?id=8a7f6e5d... \u2192 Typosquatting: 'paypa1-secure-verify.com' mimics paypal, Suspicious path keywords: login, verify; URL: https://paypa1-secure-verify.com/images/pp-logo.png... \u2192 Typosquatting: 'paypa1-secure-verify.com' mimics paypal; URL: https://paypa1-secure-verify.com/login/verify?id=8a7f6e5d&token=abc123def456&red... \u2192 Typosquatting: 'paypa1-secure-verify.com' mimics paypal, Suspicious path keywords: login, verify, Multiple URL parameters (3) \u2014 may contain tracking/victim ID"
+    },
+    {
+      "check": "Social Engineering Tactics",
+      "result": "DETECTED",
+      "severity": "HIGH",
+      "detail": "Detected 4 social engineering tactic(s): Urgency (Creates time pressure to prevent critical thinking), Authority (Impersonates authority figures or trusted organizations), Fear (Uses fear of loss or consequences to prompt action), Financial Pressure (Involves financial transactions or payment requests)"
+    }
+  ],
+  "social_engineering_tactics": {
+    "urgency": {
+      "found_patterns": [
+        "within 24 hours",
+        "will be permanently"
+      ],
+      "description": "Creates time pressure to prevent critical thinking"
+    },
+    "authority": {
+      "found_patterns": [
+        "security team",
+        "paypal"
+      ],
+      "description": "Impersonates authority figures or trusted organizations"
+    },
+    "fear": {
+      "found_patterns": [
+        "suspended",
+        "unusual activity",
+        "lose access",
+        "permanently"
+      ],
+      "description": "Uses fear of loss or consequences to prompt action"
+    },
+    "financial_pressure": {
+      "found_patterns": [
+        "bank account"
+      ],
+      "description": "Involves financial transactions or payment requests"
+    }
+  },
+  "urls_found": [
+    "https://paypa1-secure-verify.com/login/verify?id=8a7f6e5d",
+    "https://paypa1-secure-verify.com/images/pp-logo.png",
+    "https://paypa1-secure-verify.com/login/verify?id=8a7f6e5d&token=abc123def456&redirect=account-restore"
+  ],
+  "url_analysis": [
+    {
+      "url": "https://paypa1-secure-verify.com/login/verify?id=8a7f6e5d",
+      "indicators": [
+        "Typosquatting: 'paypa1-secure-verify.com' mimics paypal",
+        "Suspicious path keywords: login, verify"
+      ]
+    },
+    {
+      "url": "https://paypa1-secure-verify.com/images/pp-logo.png",
+      "indicators": [
+        "Typosquatting: 'paypa1-secure-verify.com' mimics paypal"
+      ]
+    },
+    {
+      "url": "https://paypa1-secure-verify.com/login/verify?id=8a7f6e5d&token=abc123def456&redirect=account-restore",
+      "indicators": [
+        "Typosquatting: 'paypa1-secure-verify.com' mimics paypal",
+        "Suspicious path keywords: login, verify",
+        "Multiple URL parameters (3) \u2014 may contain tracking/victim ID"
+      ]
+    }
+  ],
+  "domains_found": [
+    "paypa1-secure-verify.com"
+  ],
+  "attachments": [],
+  "iocs": {
+    "email_addresses": [
+      {
+        "value": "security-alerts@paypa1-support.com",
+        "type": "sender"
+      },
+      {
+        "value": "paypal-verify-account@protonmail.com",
+        "type": "reply-to"
+      }
+    ],
+    "domains": [
+      {
+        "value": "paypa1-secure-verify.com",
+        "source": "email_body"
+      },
+      {
+        "value": "paypa1-support.com",
+        "source": "sender"
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://paypa1-secure-verify.com/login/verify?id=8a7f6e5d",
+        "source": "email_body"
+      },
+      {
+        "value": "https://paypa1-secure-verify.com/images/pp-logo.png",
+        "source": "email_body"
+      },
+      {
+        "value": "https://paypa1-secure-verify.com/login/verify?id=8a7f6e5d&token=abc123def456&redirect=account-restore",
+        "source": "email_body"
+      }
+    ],
+    "ip_addresses": [
+      {
+        "value": "203.0.113.42",
+        "source": "received_header_hop_2"
+      },
+      {
+        "value": "10.0.0.55",
+        "source": "received_header_hop_1"
+      }
+    ],
+    "file_hashes": []
+  },
+  "routing_hops": 3
+}

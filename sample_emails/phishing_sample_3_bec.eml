@@ -1,0 +1,53 @@
+Delivered-To: hr.director@techcorp.com
+Received: by 2002:a05:6870:b289:0:0:0:0 with SMTP id p9csp1847392oaq;
+        Thu, 13 Feb 2026 09:15:33 -0800 (PST)
+Received: from smtp-out.tempmail-service.xyz (smtp-out.tempmail-service.xyz. [45.33.32.156])
+        by mx.techcorp.com with ESMTPS id pqr456.789.2026.02.13.09.15.32
+        for <hr.director@techcorp.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384);
+        Thu, 13 Feb 2026 09:15:32 -0800 (PST)
+Received-SPF: none (techcorp.com: domain of ceo.johnson@techcorp-exec.com does not have SPF record) client-ip=45.33.32.156;
+Authentication-Results: mx.techcorp.com;
+       dkim=none;
+       spf=none (techcorp.com: domain of ceo.johnson@techcorp-exec.com does not have SPF record) smtp.mailfrom=ceo.johnson@techcorp-exec.com;
+       dmarc=fail (p=REJECT sp=REJECT dis=REJECT) header.from=techcorp-exec.com
+Received: from webmail-client (unknown [185.220.101.34])
+        by smtp-out.tempmail-service.xyz (Postfix) with ESMTPSA id 7GK3N8M6qSx
+        for <hr.director@techcorp.com>;
+        Thu, 13 Feb 2026 17:15:31 +0000 (UTC)
+From: "David Johnson - CEO" <ceo.johnson@techcorp-exec.com>
+To: hr.director@techcorp.com
+Subject: Confidential - Urgent Wire Transfer Required
+Date: Thu, 13 Feb 2026 17:15:31 +0000
+Message-ID: <20260213171531.7GK3N8@techcorp-exec.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: Apple Mail
+X-Priority: 2
+Reply-To: david.johnson.ceo@gmail.com
+
+Hi,
+
+I need you to process an urgent wire transfer today. I'm in a meeting and can't call right now, but this needs to be done before end of business.
+
+Transfer Details:
+- Amount: $47,500.00
+- Recipient: Meridian Consulting Group LLC
+- Bank: First National Bank
+- Routing: 021000021
+- Account: 4851739260
+- Reference: Consulting Agreement Q1-2026
+
+This is for a confidential acquisition consulting engagement that I've been working on. Please do not discuss this with anyone else on the team yet as we haven't made the public announcement.
+
+I'll explain everything in tomorrow's leadership meeting. Please confirm once the transfer is complete.
+
+Thanks,
+David
+
+David Johnson
+Chief Executive Officer
+TechCorp Inc.
+
+Sent from my iPhone

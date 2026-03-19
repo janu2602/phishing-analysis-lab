@@ -1,0 +1,183 @@
+{
+  "file": "/home/vboxuser/phishing-analysis-lab/sample_emails/email2.eml",
+  "analyzed_at": "2026-03-19T23:31:23.694879",
+  "headers": {
+    "from": "Global Trade Partners - Accounting <accounting@globaltrade-invoices.tk>",
+    "to": "employee@company.com",
+    "subject": "RE: Invoice #INV-2026-4847 - Payment Overdue - FINAL NOTICE",
+    "date": "Thu, 12 Feb 2026 22:05:20 +0000",
+    "message_id": "<20260212220520.8HJ2M4@globaltrade-invoices.tk>",
+    "reply_to": "",
+    "x_mailer": "Microsoft Outlook 14.0"
+  },
+  "sender_info": {
+    "from_email": "accounting@globaltrade-invoices.tk",
+    "from_name": "Global Trade Partners - Accounting",
+    "from_domain": "globaltrade-invoices.tk",
+    "reply_to": ""
+  },
+  "classification": {
+    "type": "Malware Delivery",
+    "confidence": "HIGH",
+    "description": "This email attempts to deliver malware through a dangerous attachment. The attachment type is commonly used to execute malicious code on the victim's system.",
+    "mitre_attack": "T1566.001 (Spearphishing Attachment)"
+  },
+  "risk_score": 100,
+  "verdict": "MALICIOUS",
+  "findings": [
+    {
+      "check": "SPF Authentication",
+      "result": "SOFTFAIL",
+      "severity": "MEDIUM",
+      "detail": "SPF returned softfail \u2014 the domain is transitioning and has not fully authorized the sender. Suspicious."
+    },
+    {
+      "check": "DKIM Authentication",
+      "result": "NONE",
+      "severity": "LOW",
+      "detail": "No DKIM signature present. Many legitimate senders use DKIM, but not all."
+    },
+    {
+      "check": "DMARC Authentication",
+      "result": "FAIL",
+      "severity": "HIGH",
+      "detail": "DMARC check failed \u2014 the email does not pass the domain's authentication policy. Strong phishing indicator."
+    },
+    {
+      "check": "Suspicious Sender TLD",
+      "result": "SUSPICIOUS",
+      "severity": "MEDIUM",
+      "detail": "Sender domain uses '.tk' TLD, which is commonly used in phishing due to free or very cheap registration."
+    },
+    {
+      "check": "Internal IP in Routing",
+      "result": "NOTED",
+      "severity": "LOW",
+      "detail": "Internal IP 10.10.10.33 found in the routing chain at hop 1. This may indicate the email originated from a compromised internal system."
+    },
+    {
+      "check": "Urgency/Pressure Language",
+      "result": "SUSPICIOUS",
+      "severity": "HIGH",
+      "detail": "Subject contains urgency keywords: final notice, overdue. Phishing emails commonly use urgency and fear to pressure victims into acting without thinking."
+    },
+    {
+      "check": "Fake Reply/Forward",
+      "result": "SUSPICIOUS",
+      "severity": "LOW",
+      "detail": "Subject starts with RE:/FW: prefix, potentially faking a prior conversation to make the email appear more legitimate."
+    },
+    {
+      "check": "High Priority Flag",
+      "result": "NOTED",
+      "severity": "LOW",
+      "detail": "Email marked as high priority (X-Priority: 1). Phishing emails often set high priority to create urgency."
+    },
+    {
+      "check": "Malicious URL Detection",
+      "result": "SUSPICIOUS",
+      "severity": "HIGH",
+      "detail": "Found 1 suspicious URL(s). URL: https://globaltrade-invoices.tk/pay/INV-2026-4847?auth=8f7a6e5d4c3b... \u2192 Suspicious TLD: .tk"
+    },
+    {
+      "check": "Dangerous Attachment",
+      "result": "MALICIOUS",
+      "severity": "CRITICAL",
+      "detail": "Macro-enabled Office document: Invoice_INV-2026-4847_FINAL.xlsm. Macro-enabled documents are a primary malware delivery vector. NEVER enable macros in documents from untrusted sources.",
+      "sha256": "d70ca219833b8da3ac348f5a5ef06862d9da0878622e25e5c9930543879eae7d"
+    },
+    {
+      "check": "Social Engineering Tactics",
+      "result": "DETECTED",
+      "severity": "MEDIUM",
+      "detail": "Detected 2 social engineering tactic(s): Urgency (Creates time pressure to prevent critical thinking), Financial Pressure (Involves financial transactions or payment requests)"
+    }
+  ],
+  "social_engineering_tactics": {
+    "urgency": {
+      "found_patterns": [
+        "immediately",
+        "final notice"
+      ],
+      "description": "Creates time pressure to prevent critical thinking"
+    },
+    "financial_pressure": {
+      "found_patterns": [
+        "wire transfer",
+        "payment overdue",
+        "remit payment"
+      ],
+      "description": "Involves financial transactions or payment requests"
+    }
+  },
+  "urls_found": [
+    "https://globaltrade-invoices.tk/pay/INV-2026-4847?auth=8f7a6e5d4c3b"
+  ],
+  "url_analysis": [
+    {
+      "url": "https://globaltrade-invoices.tk/pay/INV-2026-4847?auth=8f7a6e5d4c3b",
+      "indicators": [
+        "Suspicious TLD: .tk"
+      ]
+    }
+  ],
+  "domains_found": [
+    "globaltrade-invoices.tk"
+  ],
+  "attachments": [
+    {
+      "filename": "Invoice_INV-2026-4847_FINAL.xlsm",
+      "content_type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "size": 208,
+      "sha256": "d70ca219833b8da3ac348f5a5ef06862d9da0878622e25e5c9930543879eae7d",
+      "extension": ".xlsm",
+      "is_dangerous": true
+    }
+  ],
+  "iocs": {
+    "email_addresses": [
+      {
+        "value": "accounting@globaltrade-invoices.tk",
+        "type": "sender"
+      },
+      {
+        "value": "billing@globaltrade-invoices.tk",
+        "type": "body_reference"
+      }
+    ],
+    "domains": [
+      {
+        "value": "globaltrade-invoices.tk",
+        "source": "email_body"
+      },
+      {
+        "value": "globaltrade-invoices.tk",
+        "source": "sender"
+      }
+    ],
+    "urls": [
+      {
+        "value": "https://globaltrade-invoices.tk/pay/INV-2026-4847?auth=8f7a6e5d4c3b",
+        "source": "email_body"
+      }
+    ],
+    "ip_addresses": [
+      {
+        "value": "198.51.100.77",
+        "source": "received_header_hop_2"
+      },
+      {
+        "value": "10.10.10.33",
+        "source": "received_header_hop_1"
+      }
+    ],
+    "file_hashes": [
+      {
+        "value": "d70ca219833b8da3ac348f5a5ef06862d9da0878622e25e5c9930543879eae7d",
+        "algorithm": "SHA-256",
+        "filename": "Invoice_INV-2026-4847_FINAL.xlsm"
+      }
+    ]
+  },
+  "routing_hops": 3
+}
